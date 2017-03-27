@@ -78,7 +78,7 @@ Once the champion has asked the Ethereum Classic community whether an idea has a
 
 **IN PROGRESS**
 
-[Voting with stake](../assets/voting-with-stake.png "Voting with stake")
+![Voting with stake](https://raw.githubusercontent.com/wiki/input-output-hk/ecip-quorum/assets/voting-with-stake.png "Voting with stake")
 
 ### Voting with hashing power ###
 
