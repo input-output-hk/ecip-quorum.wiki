@@ -2,7 +2,7 @@ _Version 1_
 
 ## Rationale ##
 
-There are already existing procedures for submiting improvement proposals. However, none of them meet standards required by an ETC community:
+There are already existing procedures for submitting improvement proposals. However, none of them meet standards required by an ETC community:
 * Joining and participation in the process should be easy for everyone. Eg. we shouldn't require from the participants to know what a pull request is.
 * Everyone having non-zero amount of ETC on her account should be able to vote.
 * Voting should be anonymous.
@@ -21,9 +21,9 @@ Flaws:
 * Closed set of voters - only *Committers to the Project* can vote.
 * Proposal can be moved between states only by certain non-anonymous actors: *Owner*, *OpenJDK Lead*, *Project Lead*.
 
-### [EIP](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1.md), [ECIP](https://github.com/ethereumproject/ECIPs/blob/master/README.md), [BIP: Bitcoin Improvement Proposal](https://github.com/bitcoin/bips/blob/master/bip-0002.mediawiki) ###
+### [EIP](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1.md), [ECIP](https://github.com/ethereumproject/ECIPs/blob/master/README.md), [BIP](https://github.com/bitcoin/bips/blob/master/bip-0002.mediawiki) ###
 
-They seem to work as expected. However, they are not guaranteed to work when the community grows bigger. As of 24/03/2017 BTC network has just split despite year-long discussion regarding SegWit fuctionality.
+They seem to work as expected. However, they are not guaranteed to work when the community grows bigger. As of 24/03/2017 BTC network has just split despite year-long discussion regarding SegWit functionality.
 
 Other flaws:
 
@@ -35,12 +35,12 @@ Other flaws:
 **TL;DR**:
 
 - **Idea**. Creator of the proposal writes it down somewhere (eg. PR on GH) and starts a discussion about it on public communication channels.
-- **Discussion**. When proposal seems to be accepted by a rough majority of involved participants the creator saves proposal on the blockchain and initiates voting procedure.
+- **Discussion**. When proposal seems to be accepted by a rough majority of involved participants the creator saves proposal on the blockchain and initiates a voting procedure.
 - **Voting with stake**. It's basically carbonvote but vote results should be calculated on-chain.
-- **Voting with hashing power**. (_optional_) Miners vote with their beneficiary addresses. After N blocks we'll be able to calculate how big percentage of the hashing power of whole network is in favor of the proposal. This poll should probably be secret as well.
+- **Voting with hashing power**. (_optional_) Miners vote with their beneficiary addresses. After N blocks we'll be able to calculate how big percentage of the hashing power of whole network is in favor of the proposal.
 - **Implementation**. When the proposal was accepted in both polls the creator is free to start working on it.
 
-Whole process should be implemented as a set of smartcontracts and deployed on ETC blopckchain.
+Whole process should be implemented as a set of smartcontracts and deployed on ETC blockchain.
 
 ### Idea ###
 
@@ -56,7 +56,7 @@ Once the champion has asked the Ethereum Classic community whether an idea has a
 
 ### Voting with stake ###
 
-**TODO**
+**IN PROGRESS**
 
 ### Voting with hashing power ###
 
@@ -64,4 +64,6 @@ Once the champion has asked the Ethereum Classic community whether an idea has a
 
 ## Further improvements ##
 
-Voting with stake / hasing power may lead to a small group of powerful players making decisions which are not necessarily the voice of whole community. Thus, in the long run we should introduce the concept of reputation / identity into the future versions of ECIP procedure.
+Voting with stake / hashing power may lead to a small group of powerful players making decisions which are not necessarily the voice of whole community. Thus, in the long run we should introduce the concept of reputation / identity into the future versions of ECIP procedure.
+
+Implement treasury model to make network self-sustainable, make voting anonymous and provide incentives for users to participate in the procedure.
