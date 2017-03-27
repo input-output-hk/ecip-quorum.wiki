@@ -10,9 +10,9 @@ Different facets of ECIP improvements might require different interested parties
 
 #### Everyone having non-zero amount of ETC on her account should be able to vote.
 
-#### Except from creator of the proposal all participants should have equal rights during the process.
+#### Except from author of the proposal all participants should have equal rights during the process.
 
-Each participant is free to comment the proposal and ballot on it. Creator of the proposal can also cancel it at any time.
+Each participant is free to comment the proposal and ballot on it. Author of the proposal can also cancel it at any time.
 
 #### The process should be transparent and free from coercion
 
@@ -48,11 +48,11 @@ Other flaws:
 
 **TL;DR**:
 
-- **Idea**. Creator of the proposal writes it down somewhere (eg. PR on GH) and starts a discussion about it on public communication channels.
-- **Discussion**. When proposal seems to be accepted by a rough majority of involved participants the creator saves proposal on the blockchain and initiates a voting procedure.
+- **Idea**. Author of the proposal writes it down somewhere (eg. PR on GH) and starts a discussion about it on public communication channels.
+- **Discussion**. When proposal seems to be accepted by a rough majority of involved participants the author saves proposal on the blockchain and initiates a voting procedure.
 - **Voting with stake**. It's basically carbonvote but vote results should be calculated on-chain.
 - **Voting with hashing power**. (_optional_) Miners vote with their beneficiary addresses. After N blocks we'll be able to calculate how big percentage of the hashing power of whole network is in favor of the proposal.
-- **Implementation**. When the proposal was accepted in both polls the creator is free to start working on it.
+- **Implementation**. When the proposal was accepted in both polls the author is free to start working on it.
 
 Whole process should be implemented as a set of smartcontracts and deployed on ETC blockchain.
 
