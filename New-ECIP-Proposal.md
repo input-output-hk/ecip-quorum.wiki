@@ -3,10 +3,22 @@ _Version 1_
 ## Rationale ##
 
 There are already existing procedures for submitting improvement proposals. However, none of them meet standards required by an ETC community:
-* Joining and participation in the process should be easy for everyone. Eg. we shouldn't require from the participants to know what a pull request is.
+
+* Joining and participation in the process should be easy for everyone.
+
+Different facets of ECIP improvements might require different interested parties to vote, how votes are cast should be accessible to non developers and other.
+
 * Everyone having non-zero amount of ETC on her account should be able to vote.
-* Voting should be anonymous.
-* The process should be fully decentralized
+
+* Except from creator of the proposal all participants should have equal rights during the process.
+
+Each participant is free to comment the proposal and ballot on it. Creator of the proposal can also cancel it at any time.
+
+* The process should be transparent and free from coercion
+
+To gain the trust of a potentially large and disparate community a process must be seen to fair and transparent, this means rules exist for all foreseeable scenarios and rules exists for when an un-foreseeable scenario happens. These rules should be published and audit-able. Concepts like 'trusted editors' are weak in that they are single points of failure, they involve 'trust' which can rapidly evaporate, and leave these editors open to being coerced.
+
+* Voting process should be fully automated and performed on-chain in order to ensure fair results.
 * It should work regardless of the size of the community.
 * The process should minimize the risk of chain split in situation when a proposal gets approved only by a part of a community.
 
@@ -27,7 +39,8 @@ They seem to work as expected. However, they are not guaranteed to work when the
 
 Other flaws:
 
-* Very vague definition of who can do what during the process: *volunteer developers*, *community*
+* Very vague definition of who can do what during the process: *volunteer developers*, *community*, *editor*.
+* There exist roles like *ECIP editor* which have more control than otj
 * Voting procedure is not well defined.
 
 ## New-ECIP Work Flow ##
@@ -57,6 +70,8 @@ Once the champion has asked the Ethereum Classic community whether an idea has a
 ### Voting with stake ###
 
 **IN PROGRESS**
+
+[Voting with stake](../assets/voting-with-stake.png "Voting with stake")
 
 ### Voting with hashing power ###
 
