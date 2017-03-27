@@ -47,7 +47,7 @@ Other flaws:
 
 
 * There exist roles like *ECIP editor* which have more control than others
-* Very vague definition of who can do what during the process: *volunteer developers*, *community*, *[editor](https://github.com/ethereumproject/ECIPs/issues/42)*,
+* Very vague definition of who can do what during the process: *volunteer developers*, *community*, *[editor](https://github.com/ethereumproject/ECIPs/issues/42)*
 * Voting procedure is not well defined.
 
 ## New-ECIP Work Flow ##
