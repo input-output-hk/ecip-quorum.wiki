@@ -60,7 +60,7 @@ Whole process should be implemented as a set of smartcontracts and deployed on E
 
 The ECIP process begins with a new idea for Ethereum Classic. It is highly recommended that a single ECIP contain a single key proposal or new idea. The more focused the ECIP, the more successful it tends to be. A change to one client doesn't require an ECIP; a change that affects multiple clients or defines a standard for multiple apps to use, does.
 
-Each ECIP must have a champion - someone who writes the ECIP using the style and format described below, shepherds the discussions in the appropriate forums, and attempts to build community consensus around the idea.
+Each ECIP must have an author - someone who writes the ECIP using the style and format described below, shepherds the discussions in the appropriate forums, and attempts to build community consensus around the idea.
 
 Vetting an idea publicly before going as far as writing a ECIP is meant to save the potential author time. Asking the Ethereum Classic community first if an idea is original helps prevent too much time being spent on something that is guaranteed to be rejected based on prior discussions (searching the Internet does not always do the trick). It also helps to make sure the idea is applicable to the entire community and not just the author. Just because an idea sounds good to the author does not mean it will work for most people in most areas where Ethereum Classic is used.
 
@@ -72,7 +72,7 @@ Vetting an idea publicly before going as far as writing a ECIP is meant to save 
 
 ### Discussion ###
 
-Once the champion has asked the Ethereum Classic community whether an idea has any chance of acceptance a draft ECIP should be presented as a publicly available document. Community members have to be able to add comments. This gives the author a chance to continuously edit the draft ECIP for proper formatting and quality. This also allows for further public comment and the author of the ECIP to address concerns about the proposal.
+Once the author has asked the Ethereum Classic community whether an idea has any chance of acceptance a draft ECIP should be presented as a publicly available document. Community members have to be able to add comments. This gives the author a chance to continuously edit the draft ECIP for proper formatting and quality. This also allows for further public comment and the author of the ECIP to address concerns about the proposal.
 
 ### Voting with stake ###
 
