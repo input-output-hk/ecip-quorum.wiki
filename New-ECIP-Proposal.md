@@ -66,4 +66,6 @@ Once the champion has asked the Ethereum Classic community whether an idea has a
 
 Voting with stake / hashing power may lead to a small group of powerful players making decisions which are not necessarily the voice of whole community. Thus, in the long run we should introduce the concept of reputation / identity into the future versions of ECIP procedure.
 
-Implement treasury model to make network self-sustainable, make voting anonymous and provide incentives for users to participate in the procedure.
+Implement treasury model to make network self-sustainable, make voting anonymous and provide incentives for users to participate in the procedure. More about treasury:
+* https://iohk.io/research/papers/a-proposal-for-an-ethereum-classic-treasury-system/
+* https://www.youtube.com/watch?v=zxZoSjnHN84
