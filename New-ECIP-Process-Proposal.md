@@ -1,4 +1,8 @@
-_Version 1_
+_Version 0.7_
+
+## Abstract ##
+
+ECIP stands for Ethereum Improvement Proposal. A ECIP is a design document providing information to the Ethereum classic community, or describing a new feature for Ethereum or its processes or environment. The ECIP should provide a concise technical specification of the feature and a rationale for the feature. 
 
 ## Rationale ##
 
@@ -16,10 +20,12 @@ Each participant is free to comment the proposal and ballot on it. Author of the
 
 #### The process should be transparent and free from coercion
 
-To gain the trust of a potentially large and disparate community a process must be seen to fair and transparent, this means rules exist for all foreseeable scenarios and rules exists for when an un-foreseeable scenario happens. These rules should be published and audit-able. Concepts like 'trusted editors' are weak in that they are single points of failure, they involve 'trust' which can rapidly evaporate, and leave these editors open to being coerced.
+To gain the trust of a potentially large and disparate community a process must be seen to fair and transparent, this means rules exist for all foreseeable scenarios and rules exists for when an un-foreseeable scenario happens. These rules should be published and audit-able. Concepts like 'trusted actors' are weak in that they are narrow points of failure, they involve 'trust' which can rapidly evaporate, and leave these actors open to being coerced.
 
 #### Voting process should be fully automated and performed on-chain in order to ensure fair results.
+
 #### It should work regardless of the size of the community.
+
 #### The process should minimize the risk of chain split in situation when a proposal gets approved only by a part of a community.
 
 ## Other processes and why we can't use them ##
@@ -40,7 +46,7 @@ They seem to work as expected. However, they are not guaranteed to work when the
 Other flaws:
 
 
-* There exist roles like *ECIP editor* which have more control than otj
+* There exist roles like *ECIP editor* which have more control than others
 * Very vague definition of who can do what during the process: *volunteer developers*, *community*, *[editor](https://github.com/ethereumproject/ECIPs/issues/42)*,
 * Voting procedure is not well defined.
 
@@ -69,6 +75,7 @@ Vetting an idea publicly before going as far as writing a ECIP is meant to save 
 * Author - can anyone be an author?
 * Reviewer - who can be a reviewer and what can reviewer do?
 * Voter - who can be a voter and what can they do?
+* Any other roles?
 
 ### Discussion ###
 
