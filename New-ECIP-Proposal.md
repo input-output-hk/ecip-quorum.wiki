@@ -7,7 +7,8 @@ There are already existing procedures for submiting improvement proposals. Howev
 * Everyone having non-zero amount of ETC on her account should be able to vote.
 * Voting should be anonymous.
 * The process should be fully decentralized
-* The process should minimize the risk of chain split in situation when a proposal gets approved but deployed only by part of miners.
+* It should work regardless of the size of the community.
+* The process should minimize the risk of chain split in situation when a proposal gets approved only by a part of a community.
 
 ## Other processes and why we can't use them ##
 
@@ -20,31 +21,26 @@ Flaws:
 * Closed set of voters - only *Committers to the Project* can vote.
 * Proposal can be moved between states only by certain non-anonymous actors: *Owner*, *OpenJDK Lead*, *Project Lead*.
 
-### [EIP](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1.md) and [ECIP](https://github.com/ethereumproject/ECIPs/blob/master/README.md) ###
+### [EIP](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1.md), [ECIP](https://github.com/ethereumproject/ECIPs/blob/master/README.md), [BIP: Bitcoin Improvement Proposal](https://github.com/bitcoin/bips/blob/master/bip-0002.mediawiki) ###
 
-They seem to work as expected. However, they are not guaranteed to work when the community grows as there is no clearly defined procedure of accepting the PR by the comunity
+They seem to work as expected. However, they are not guaranteed to work when the community grows bigger. As of 24/03/2017 BTC network has just split despite year-long discussion regarding SegWit fuctionality.
 
-Flaws:
+Other flaws:
 
-* Very vague definition of who can do what during the process: *volunteer ETC developers*, *community*
+* Very vague definition of who can do what during the process: *volunteer developers*, *community*
 * Voting procedure is not well defined.
-
-### [BIP: Bitcoin Improvement Proposal](https://github.com/bitcoin/bips/blob/master/bip-0002.mediawiki) ###
-
-This process is almost identical to EIP/ECIP (actually large parts of the description were copied to [EIP](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1.md) and [ECIP](https://github.com/ethereumproject/ECIPs/blob/master/README.md)).
-
-Flaws:
-* This process clearly stopped working. As of 24/03/2017 we have two competing _main_ chains: BTC and BTU
 
 ## New-ECIP Work Flow ##
 
 **TL;DR**:
 
 - **Idea**. Creator of the proposal writes it down somewhere (eg. PR on GH) and starts a discussion about it on public communication channels.
-- **Discussion** When proposal seems to be accepted by a rough majority of involved participants the creator saves proposal on the blockchain and initiates voting procedure.
-- **Voting with money**. It's basically carbonvote but all ballots are secret. Participants don't know which addresses take part in the poll.
+- **Discussion**. When proposal seems to be accepted by a rough majority of involved participants the creator saves proposal on the blockchain and initiates voting procedure.
+- **Voting with stake**. It's basically carbonvote but vote results should be calculated on-chain.
 - **Voting with hashing power**. (_optional_) Miners vote with their beneficiary addresses. After N blocks we'll be able to calculate how big percentage of the hashing power of whole network is in favor of the proposal. This poll should probably be secret as well.
-- **Implementation** When the proposal was accepted in both polls the creator is free to start working on it.
+- **Implementation**. When the proposal was accepted in both polls the creator is free to start working on it.
+
+Whole process should be implemented as a set of smartcontracts and deployed on ETC blopckchain.
 
 ### Idea ###
 
@@ -58,10 +54,14 @@ Vetting an idea publicly before going as far as writing a ECIP is meant to save 
 
 Once the champion has asked the Ethereum Classic community whether an idea has any chance of acceptance a draft ECIP should be presented as a publicly available document. Community members have to be able to add comments. This gives the author a chance to continuously edit the draft ECIP for proper formatting and quality. This also allows for further public comment and the author of the ECIP to address concerns about the proposal.
 
+### Voting with stake ###
 
-----------------
+**TODO**
 
-To consider:
+### Voting with hashing power ###
 
-* Should we store proposals and comments to the proposal off- or on-chain?
-* Should all voters pay for voting?
+**TODO**
+
+## Further improvements ##
+
+Voting with stake / hasing power may lead to a small group of powerful players making decisions which are not necessarily the voice of whole community. Thus, in the long run we should introduce the concept of reputation / identity into the future versions of ECIP procedure.
