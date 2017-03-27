@@ -39,8 +39,9 @@ They seem to work as expected. However, they are not guaranteed to work when the
 
 Other flaws:
 
-* Very vague definition of who can do what during the process: *volunteer developers*, *community*, *editor*.
+
 * There exist roles like *ECIP editor* which have more control than otj
+* Very vague definition of who can do what during the process: *volunteer developers*, *community*, *[editor](https://github.com/ethereumproject/ECIPs/issues/42)*,
 * Voting procedure is not well defined.
 
 ## New-ECIP Work Flow ##
@@ -63,6 +64,12 @@ Each ECIP must have a champion - someone who writes the ECIP using the style and
 
 Vetting an idea publicly before going as far as writing a ECIP is meant to save the potential author time. Asking the Ethereum Classic community first if an idea is original helps prevent too much time being spent on something that is guaranteed to be rejected based on prior discussions (searching the Internet does not always do the trick). It also helps to make sure the idea is applicable to the entire community and not just the author. Just because an idea sounds good to the author does not mean it will work for most people in most areas where Ethereum Classic is used.
 
+### Roles ###
+
+* Author - can anyone be an author?
+* Reviewer - who can be a reviewer and what can reviewer do?
+* Voter - who can be a voter and what can they do?
+
 ### Discussion ###
 
 Once the champion has asked the Ethereum Classic community whether an idea has any chance of acceptance a draft ECIP should be presented as a publicly available document. Community members have to be able to add comments. This gives the author a chance to continuously edit the draft ECIP for proper formatting and quality. This also allows for further public comment and the author of the ECIP to address concerns about the proposal.
@@ -84,3 +91,7 @@ Voting with stake / hashing power may lead to a small group of powerful players 
 Implement treasury model to make network self-sustainable, make voting anonymous and provide incentives for users to participate in the procedure. More about treasury:
 * https://iohk.io/research/papers/a-proposal-for-an-ethereum-classic-treasury-system/
 * https://www.youtube.com/watch?v=zxZoSjnHN84
+
+## References ##
+
+* [ECIP-?-smart contract based system for ECIP management #42](https://github.com/ethereumproject/ECIPs/issues/42)
