@@ -86,7 +86,7 @@ TODO: similar to Carbonvote. Voters reigster their addresses. After given period
 #### TL;DR: Example flow ####
 
 Values used in the chart below:
-* `Author's` deposit: 1 ETC.
+* `Author`'s deposit: 1 ETC.
 * Block number when the ballot ends: `BLOCK_END`.
 
 ![Voting with stake](https://raw.githubusercontent.com/wiki/input-output-hk/ecip-quorum/assets/voting-with-stake.png "Voting with stake")
@@ -97,20 +97,20 @@ Values used in the chart below:
 
 Proposal should contain the following fields:
 * **Title**.
-* **Author**. List of authors' real names and optionally and email address.
+* **Author**. List of authors' real names and optionally an email address.
 * **Description**. A short description of the ECIP.
 * **URL** to the full proposal description.
 * **Hash** of the full proposal description: `curl -s URL-TO-THE-FULL-PROPSAL-DESC | md5`
-* **BallotEnd** number of the block when a ballot ends. Since that block `Author` will be able to retrieve her deposit.
+* **BallotEnd**. number of the block when a ballot ends. Since that block `Author` will be able to retrieve her deposit.
 
-Deposit is required to prevent `Ballot` from getting DOSed by fake proposals. It will be returned to `Author`s account after when vote ends.
+Deposit is required to prevent a `Ballot` from getting DOSed by fake proposals. It will be returned to `Author`s account after when vote ends.
 
 `Ballot` creates three contracts:
 * `VoteYes`, `VoteNo` - voting addresses
 * `ProposalData` - stores proposal data and voting addresses for informational purposes.
 
-Additionally, `Ballot` emits a `NewBallot` event which contains three addresses:
-* address storing proposal data
+Additionally, a `Ballot` emits a `NewBallot` event which contains three addresses:
+* address storing a proposal data
 * address for voting for the proposal
 * address for voting against the proposal
 
@@ -122,16 +122,17 @@ Both addresses can only accept transactions with zero amount of ETC. For each su
 
 #### 3.3. Results ####
 
-Ballot ends when a block with number equal to `proposalData.ballotEnd` is mined. Any votes sent after this block won't be accepted.
+Ballot ends when a block with a number equal to `proposalData.ballotEnd` is mined. Any votes sent after this block won't be accepted.
 
-Due to potential cost in gas, results of ballot should be calculated by an off-chain application. It can be easily achieved by scanning blockchain for `NewBallot` and `LogVote` events. The off-chain application should be:
-* easy to run, so everyone interested can verify result his/herself.
-* should display results of all ballots which have ended so far.
+Due to potential cost in gas, results of ballot should be calculated by an off-chain application. It can be easily achieved by scanning blockchain for `NewBallot` and `LogVote` events.
+
+The off-chain application need be easy to run, so everyone interested can verify result his/herself. Additionally it should also display results of all ballots which have ended so far.
 
 `Author` is free to invoke a `returnDeposit()` method on a `Ballot` contract to retrieve her deposit back.
 
-----------------------------
-TODO: more than one `Ballot` contract
+#### Notes ####
+
+It may happen that price of the ETC grows so much that an initial deposit sent by an `Author` to the `Ballot` contract would be very high. In such situation `Author` should be free to create new `Ballot`contract with required deposit set to a lower value.
 
 ### 5. Voting with hashing power ###
 
