@@ -2,7 +2,7 @@ _Version 0.7_
 
 ## Abstract ##
 
-ECIP stands for Ethereum Improvement Proposal. A ECIP is a design document providing information to the Ethereum classic community, or describing a new feature for Ethereum or its processes or environment. The ECIP should provide a concise technical specification of the feature and a rationale for the feature. 
+ECIP stands for Ethereum Improvement Proposal. A ECIP is a design document providing information to the Ethereum classic community, or describing a new feature for Ethereum or its processes or environment. The ECIP should provide a concise technical specification of the feature and a rationale for the feature.
 
 ## Rationale ##
 
@@ -60,7 +60,11 @@ Other flaws:
 - **Voting with hashing power**. (_optional_) Miners vote with their beneficiary addresses. After N blocks we'll be able to calculate how big percentage of the hashing power of whole network is in favor of the proposal.
 - **Implementation**. When the proposal was accepted in both polls the author is free to start working on it.
 
-Whole process should be implemented as a set of smartcontracts and deployed on ETC blockchain.
+There are only two roles in the process:
+- **Author** - creates a proposal and initiates a vote.
+- **Voter** - takes part in a vote.
+
+Whole voting procedure should be implemented as a set of smartcontracts and deployed on ETC blockchain.
 
 ### Idea ###
 
@@ -69,13 +73,6 @@ The ECIP process begins with a new idea for Ethereum Classic. It is highly recom
 Each ECIP must have an author - someone who writes the ECIP using the style and format described below, shepherds the discussions in the appropriate forums, and attempts to build community consensus around the idea.
 
 Vetting an idea publicly before going as far as writing a ECIP is meant to save the potential author time. Asking the Ethereum Classic community first if an idea is original helps prevent too much time being spent on something that is guaranteed to be rejected based on prior discussions (searching the Internet does not always do the trick). It also helps to make sure the idea is applicable to the entire community and not just the author. Just because an idea sounds good to the author does not mean it will work for most people in most areas where Ethereum Classic is used.
-
-### Roles ###
-
-* Author - can anyone be an author?
-* Reviewer - who can be a reviewer and what can reviewer do?
-* Voter - who can be a voter and what can they do?
-* Any other roles?
 
 ### Discussion ###
 
@@ -102,3 +99,4 @@ Implement treasury model to make network self-sustainable, make voting anonymous
 ## References ##
 
 * [ECIP-?-smart contract based system for ECIP management #42](https://github.com/ethereumproject/ECIPs/issues/42)
+* [Carbonvote](https://github.com/ethfans/carbonvote)
