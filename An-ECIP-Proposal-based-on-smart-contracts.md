@@ -66,7 +66,7 @@ There are only two roles in the process:
 
 Whole voting procedure should be implemented as a set of smartcontracts and deployed on ETC blockchain.
 
-### Idea ###
+### 1. Idea ###
 
 The ECIP process begins with a new idea for Ethereum Classic. It is highly recommended that a single ECIP contain a single key proposal or new idea. The more focused the ECIP, the more successful it tends to be. A change to one client doesn't require an ECIP; a change that affects multiple clients or defines a standard for multiple apps to use, does.
 
@@ -74,17 +74,40 @@ Each ECIP must have an author - someone who writes the ECIP using the style and 
 
 Vetting an idea publicly before going as far as writing a ECIP is meant to save the potential author time. Asking the Ethereum Classic community first if an idea is original helps prevent too much time being spent on something that is guaranteed to be rejected based on prior discussions (searching the Internet does not always do the trick). It also helps to make sure the idea is applicable to the entire community and not just the author. Just because an idea sounds good to the author does not mean it will work for most people in most areas where Ethereum Classic is used.
 
-### Discussion ###
+### 2. Discussion ###
 
 Once the author has asked the Ethereum Classic community whether an idea has any chance of acceptance a draft ECIP should be presented as a publicly available document. Community members have to be able to add comments. This gives the author a chance to continuously edit the draft ECIP for proper formatting and quality. This also allows for further public comment and the author of the ECIP to address concerns about the proposal.
 
-### Voting with stake ###
+### 3. Voting with stake ###
+
+Author submits a proposal to a voting smartcontract.
+
+Has to pay a small deposit.
+
+Title:
+Author: <list of authors' real names and optionally, email address>
+Description: < short description of the ECIP >
+URL to the full proposal description:
+Hash of the full proposal description: curl -s URL-TO-THE-FULL-PROPSAL-DESC | md5
+more fields to follow - eg. start/end block when voting is allowed, status
+
+Contract generates two addresses - for no and yes an abstain.
+
+All voters send a 0 ETC transactions to one of these addresses.
+
+External application calculates results.
+
+What if deposit becomes very expensive? create a new voting contract with a lower deposit. Deposit is set to avoid ddosing.
+
+chart: two voters, 1 ETC depposit, VOTE_END
+
+To consider: emit events with new ballots. don't keep this data in contracts
 
 **IN PROGRESS**
 
 ![Voting with stake](https://raw.githubusercontent.com/wiki/input-output-hk/ecip-quorum/assets/voting-with-stake.png "Voting with stake")
 
-### Voting with hashing power ###
+### 5. Voting with hashing power ###
 
 **TODO**
 
