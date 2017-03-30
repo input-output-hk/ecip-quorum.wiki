@@ -45,9 +45,8 @@ They seem to work as expected. However, they are not guaranteed to work when the
 
 Other flaws:
 
-
 * There exist roles like *ECIP editor* which have more control than others
-* Very vague definition of who can do what during the process: *volunteer developers*, *community*, *[editor](https://github.com/ethereumproject/ECIPs/issues/42)*
+* Very vague definition of who can do what during the process: *volunteer developers*, *community*, *editor*
 * Voting procedure is not well defined.
 
 ## New-ECIP Work Flow ##
@@ -86,19 +85,20 @@ TODO: similar to Carbonvote. Voters reigster their addresses. After given period
 
 #### TL;DR: Example flow ####
 
-Deposit: 1 ETC.
-Block number when the ballot ends: `BLOCK_END`.
+Values used in the chart below:
+* `Author's` deposit: 1 ETC.
+* Block number when the ballot ends: `BLOCK_END`.
 
 ![Voting with stake](https://raw.githubusercontent.com/wiki/input-output-hk/ecip-quorum/assets/voting-with-stake.png "Voting with stake")
 
-#### Initiate a ballot ####
+#### 3.1. Initiate a ballot ####
 
-`Author` submits a proposal and a small deposit to a `Ballot` smartcontract.
+`Author` submits a proposal and a deposit to a `Ballot` smartcontract.
 
 Proposal should contain the following fields:
 * **Title**.
-* **Author**. _List of authors' real names and optionally and email address._
-* **Description**: _a short description of the ECIP._
+* **Author**. List of authors' real names and optionally and email address.
+* **Description**. A short description of the ECIP.
 * **URL** to the full proposal description.
 * **Hash** of the full proposal description: `curl -s URL-TO-THE-FULL-PROPSAL-DESC | md5`
 * **BallotEnd** number of the block when a ballot ends. Since that block `Author` will be able to retrieve her deposit.
@@ -114,35 +114,24 @@ Additionally, `Ballot` emits a `NewBallot` event which contains three addresses:
 * address for voting for the proposal
 * address for voting against the proposal
 
-#### Voting ####
+#### 3.2. Voting ####
 
 `Voter`s vote by sending 0 ETC transactions to `VoteYes` or `VoteNo` addresses.
 
-Both addresses can accept only with zero amount of ETC. For each successful transaction a contract emits a `LogVote` event which contains sender's address.
+Both addresses can only accept transactions with zero amount of ETC. For each successful transaction a contract emits a `LogVote` event which contains sender's address.
 
+#### 3.3. Results ####
+
+Ballot ends when a block with number equal to `proposalData.ballotEnd` is mined. Any votes sent after this block won't be accepted.
+
+Due to potential cost in gas, results of ballot should be calculated by an off-chain application. It can be easily achieved by scanning blockchain for `NewBallot` and `LogVote` events. The off-chain application should be:
+* easy to run, so everyone interested can verify result his/herself.
+* should display results of all ballots which have ended so far.
+
+`Author` is free to invoke a `returnDeposit()` method on a `Ballot` contract to retrieve her deposit back.
+
+----------------------------
 TODO: more than one `Ballot` contract
-
-------------------------
-Title:
-Author: <list of authors' real names and optionally, email address>
-Description: < short description of the ECIP >
-URL to the full proposal description:
-Hash of the full proposal description: curl -s URL-TO-THE-FULL-PROPSAL-DESC | md5
-more fields to follow - eg. start/end block when voting is allowed, status
-
-Contract generates two addresses - for no and yes an abstain.
-
-All voters send a 0 ETC transactions to one of these addresses.
-
-External application calculates results.
-
-What if deposit becomes very expensive? create a new voting contract with a lower deposit. Deposit is set to avoid ddosing.
-
-chart: two voters, 1 ETC depposit, VOTE_END
-
-To consider: emit events with new ballots. don't keep this data in contracts
-
-
 
 ### 5. Voting with hashing power ###
 
