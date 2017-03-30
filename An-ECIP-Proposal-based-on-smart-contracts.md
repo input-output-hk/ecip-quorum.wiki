@@ -54,15 +54,15 @@ Other flaws:
 
 **TL;DR**:
 
-- **Idea**. Author of the proposal writes it down somewhere (eg. PR on GH) and starts a discussion about it on public communication channels.
-- **Discussion**. When proposal seems to be accepted by a rough majority of involved participants the author saves proposal on the blockchain and initiates a voting procedure.
-- **Voting with stake**. It's basically carbonvote but vote results should be calculated on-chain.
-- **Voting with hashing power**. (_optional_) Miners vote with their beneficiary addresses. After N blocks we'll be able to calculate how big percentage of the hashing power of whole network is in favor of the proposal.
-- **Implementation**. When the proposal was accepted in both polls the author is free to start working on it.
+* **Idea**. Author of the proposal writes it down somewhere (eg. PR on GH) and starts a discussion about it on public communication channels.
+* **Discussion**. When proposal seems to be accepted by a rough majority of involved participants the author saves proposal on the blockchain and initiates a voting procedure.
+* **Voting with stake**. It's basically carbonvote but vote results should be calculated on-chain.
+* **Voting with hashing power**. (_optional_) Miners vote with their beneficiary addresses. After N blocks we'll be able to calculate how big percentage of the hashing power of whole network is in favor of the proposal.
+* **Implementation**. When the proposal was accepted in both polls the author is free to start working on it.
 
 There are only two roles in the process:
-- **Author** - creates a proposal and initiates a vote.
-- **Voter** - takes part in a vote.
+* **Author** - creates a proposal and initiates a ballot.
+* **Voter** - votes in a ballot.
 
 Whole voting procedure should be implemented as a set of smartcontracts and deployed on ETC blockchain.
 
@@ -80,10 +80,49 @@ Once the author has asked the Ethereum Classic community whether an idea has any
 
 ### 3. Voting with stake ###
 
-Author submits a proposal to a voting smartcontract.
+Once the community expressed a rough approval, author of the proposal can begin a formal ballot.
 
-Has to pay a small deposit.
+TODO: similar to Carbonvote. Voters reigster their addresses. After given period of time (measured in blocks) external application
 
+#### TL;DR: Example flow ####
+
+Deposit: 1 ETC.
+Block number when the ballot ends: `BLOCK_END`.
+
+![Voting with stake](https://raw.githubusercontent.com/wiki/input-output-hk/ecip-quorum/assets/voting-with-stake.png "Voting with stake")
+
+#### Initiate a ballot ####
+
+`Author` submits a proposal and a small deposit to a `Ballot` smartcontract.
+
+Proposal should contain the following fields:
+* **Title**.
+* **Author**. _List of authors' real names and optionally and email address._
+* **Description**: _a short description of the ECIP._
+* **URL** to the full proposal description.
+* **Hash** of the full proposal description: `curl -s URL-TO-THE-FULL-PROPSAL-DESC | md5`
+* **BallotEnd** number of the block when a ballot ends. Since that block `Author` will be able to retrieve her deposit.
+
+Deposit is required to prevent `Ballot` from getting DOSed by fake proposals. It will be returned to `Author`s account after when vote ends.
+
+`Ballot` creates three contracts:
+* `VoteYes`, `VoteNo` - voting addresses
+* `ProposalData` - stores proposal data and voting addresses for informational purposes.
+
+Additionally, `Ballot` emits a `NewBallot` event which contains three addresses:
+* address storing proposal data
+* address for voting for the proposal
+* address for voting against the proposal
+
+#### Voting ####
+
+`Voter`s vote by sending 0 ETC transactions to `VoteYes` or `VoteNo` addresses.
+
+Both addresses can accept only with zero amount of ETC. For each successful transaction a contract emits a `LogVote` event which contains sender's address.
+
+TODO: more than one `Ballot` contract
+
+------------------------
 Title:
 Author: <list of authors' real names and optionally, email address>
 Description: < short description of the ECIP >
@@ -103,9 +142,7 @@ chart: two voters, 1 ETC depposit, VOTE_END
 
 To consider: emit events with new ballots. don't keep this data in contracts
 
-**IN PROGRESS**
 
-![Voting with stake](https://raw.githubusercontent.com/wiki/input-output-hk/ecip-quorum/assets/voting-with-stake.png "Voting with stake")
 
 ### 5. Voting with hashing power ###
 
