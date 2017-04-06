@@ -100,7 +100,7 @@ Proposal should contain the following fields:
 * **Author**. List of authors' real names and optionally an email address.
 * **Description**. A short description of the ECIP.
 * **URL** to the full proposal description.
-* **Hash** of the full proposal description: `curl -s URL-TO-THE-FULL-PROPSAL-DESC | md5`
+* **Hash** of the full proposal description: `curl -s URL-TO-THE-FULL-PROPSAL-DESC | shasum -a 256`
 * **BallotEnd**. number of the block when a ballot ends. Since that block `Author` will be able to retrieve her deposit.
 
 Deposit is required to prevent a `Ballot` from getting DOSed by fake proposals. It will be returned to `Author`s account after when vote ends.
