@@ -2,7 +2,7 @@ _Version 0.7_
 
 ## Abstract ##
 
-ECIP stands for Ethereum Improvement Proposal. A ECIP is a design document providing information to the Ethereum classic community, or describing a new feature for Ethereum or its processes or environment. The ECIP should provide a concise technical specification of the feature and a rationale for the feature.
+ECIP stands for Ethereum Classic Improvement Proposal. A ECIP is a design document providing information to the Ethereum classic community, or describing a new feature for Ethereum or its processes or environment. The ECIP should provide a concise technical specification of the feature and a rationale for the feature.
 
 ## Rationale ##
 
