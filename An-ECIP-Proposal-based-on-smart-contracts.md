@@ -81,8 +81,6 @@ Once the author has asked the Ethereum Classic community whether an idea has any
 
 Once the community expressed a rough approval, author of the proposal can begin a formal ballot.
 
-TODO: similar to Carbonvote. Voters reigster their addresses. After given period of time (measured in blocks) external application
-
 #### TL;DR: Example flow ####
 
 Values used in the chart below:
