@@ -2,7 +2,7 @@ _Version 0.7_
 
 ## Abstract ##
 
-ECIP stands for Ethereum Improvement Proposal. A ECIP is a design document providing information to the Ethereum classic community, or describing a new feature for Ethereum or its processes or environment. The ECIP should provide a concise technical specification of the feature and a rationale for the feature.
+ECIP stands for Ethereum Classic Improvement Proposal. A ECIP is a design document providing information to the Ethereum classic community, or describing a new feature for Ethereum or its processes or environment. The ECIP should provide a concise technical specification of the feature and a rationale for the feature.
 
 ## Rationale ##
 
@@ -81,8 +81,6 @@ Once the author has asked the Ethereum Classic community whether an idea has any
 
 Once the community expressed a rough approval, author of the proposal can begin a formal ballot.
 
-TODO: similar to Carbonvote. Voters reigster their addresses. After given period of time (measured in blocks) external application
-
 #### TL;DR: Example flow ####
 
 Values used in the chart below:
@@ -100,7 +98,7 @@ Proposal should contain the following fields:
 * **Author**. List of authors' real names and optionally an email address.
 * **Description**. A short description of the ECIP.
 * **URL** to the full proposal description.
-* **Hash** of the full proposal description: `curl -s URL-TO-THE-FULL-PROPSAL-DESC | md5`
+* **Hash** of the full proposal description: `curl -s URL-TO-THE-FULL-PROPSAL-DESC | shasum -a 256`
 * **BallotEnd**. number of the block when a ballot ends. Since that block `Author` will be able to retrieve her deposit.
 
 Deposit is required to prevent a `Ballot` from getting DOSed by fake proposals. It will be returned to `Author`s account after when vote ends.
